@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Catalog | WhatsApp Orders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #ec4899;
+            --success: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+        
+        /* ===== BASE ===== */
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .phone-display {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 180px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+        
+        /* ===== PRODUCTS ===== */
+        .products-section {
+            padding: 2rem 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1rem;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+        
+        /* ===== CATEGORIES ===== */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .category-btn {
+            padding: 0.7rem 1.5rem;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* ===== FLOATING BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            text-decoration: none;
+            z-index: 1000;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1>Shop Catalog</h1>
+            <p class="tagline">Browse products and order via WhatsApp</p>
+            <div class="phone-display">
+                <i class="fab fa-whatsapp"></i> +91 77195 55235
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>How to Order</h2>
+            <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">Simple 3-step process to get your order confirmed</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Browse</h4>
+                    <p>Select products below</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Click</h4>
+                    <p>Tap WhatsApp button</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Confirm</h4>
+                    <p>Send message & order</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="container">
+        <div class="categories" id="categories">
+            <!-- Categories will be added by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Products -->
+    <section class="products-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Our Products</h2>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917719555235?text=Hello!%20I%20need%20assistance." 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p style="margin-bottom: 1rem;">© <span id="currentYear"></span> Shop Catalog. All orders via WhatsApp.</p>
+            <p style="opacity: 0.8; font-size: 0.9rem;">WhatsApp: +91 77195 55235 | Support: 9AM-9PM</p>
+            <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 1rem;">Catalog updated daily</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const WHATSAPP_NUMBER = "917719555235";
+        const BUSINESS_NAME = "Shop Catalog";
+        
+        // ============================================
+        // PRODUCT DATA
+        // ============================================
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                description: "Premium sound with noise cancellation. 30-hour battery life.",
+                price: "₹2,499",
+                category: "Electronics",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                name: "Cotton T-Shirt",
+                description: "100% cotton, comfortable fit. Available in multiple colors.",
+                price: "₹799",
+                category: "Clothing",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                name: "Coffee Mug Set",
+                description: "Set of 4 ceramic mugs. Dishwasher safe with beautiful design.",
+                price: "₹1,299",
+                category: "Home",
+                image: "https://images.unsplash.com/photo-1514228742587-6b155f8cf93a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                name: "Smart Watch",
+                description: "Fitness tracking, heart rate monitor, waterproof design.",
+                price: "₹3,999",
+                category: "Electronics",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Yoga Mat",
+                description: "Non-slip, extra thick mat with carrying strap.",
+                price: "₹1,599",
+                category: "Fitness",
+                image: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Desk Lamp",
+                description: "LED lamp with adjustable brightness. Modern design.",
+                price: "₹1,899",
+                category: "Home",
+                image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                name: "Backpack",
+                description: "Water resistant, multiple compartments. Perfect for daily use.",
+                price: "₹2,299",
+                category: "Accessories",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                name: "Water Bottle",
+                description: "Insulated stainless steel bottle. Keeps drinks cold for 24 hours.",
+                price: "₹1,099",
+                category: "Accessories",
+                image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // ============================================
+        // WEBSITE INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Shop Catalog Loading...');
+            
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Initialize categories
+            initCategories();
+            
+            // Display all products
+            displayProducts(products);
+            
+            console.log('✅ Shop Catalog Ready!');
+            console.log('📱 WhatsApp Number:', WHATSAPP_NUMBER);
+            console.log('🛒 Total Products:', products.length);
+        });
+
+        // ============================================
+        // FUNCTIONS
+        // ============================================
+        function initCategories() {
+            const categoriesContainer = document.getElementById('categories');
+            const allCategories = ['All', ...new Set(products.map(p => p.category))];
+            
+            categoriesContainer.innerHTML = '';
+            
+            allCategories.forEach(category => {
+                const button = document.createElement('button');
+                button.className = 'category-btn';
+                button.textContent = category;
+                button.dataset.category = category;
+                
+                if (category === 'All') {
+                    button.classList.add('active');
+                }
+                
+                button.addEventListener('click', function() {
+                    // Update active button
+                    document.querySelectorAll('.category-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Filter products
+                    if (category === 'All') {
+                        displayProducts(products);
+                    } else {
+                        const filtered = products.filter(p => p.category === category);
+                        displayProducts(filtered);
+                    }
+                });
+                
+                categoriesContainer.appendChild(button);
+            });
+        }
+        
+        function displayProducts(productsArray) {
+            const productsGrid = document.getElementById('productsGrid');
+            
+            // Clear existing products
+            productsGrid.innerHTML = '';
+            
+            // Show message if no products
+            if (productsArray.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 3rem; color: var(--gray);">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>No products found</h3>
+                        <p>Try selecting a different category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Add each product
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Create WhatsApp message
+                const message = `Hello ${BUSINESS_NAME}! I'd like to order:
+
+Product: ${product.name}
+Price: ${product.price}
+Category: ${product.category}
+
+Please confirm availability and delivery details.`;
+                
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                
+                productCard.innerHTML = `
+                    <img src="${product.image}" 
+                         alt="${product.name}" 
+                         class="product-image"
+                         onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    
+                    <div class="product-info">
+                        <span style="background: var(--light-gray); color: var(--gray); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">
+                            ${product.category}
+                        </span>
+                        
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        
+                        <div class="product-price">${product.price}</div>
+                        
+                        <a href="${whatsappUrl}" 
+                           class="whatsapp-btn" 
+                           target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+        
+        // Handle image errors globally
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.target.src = 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            }
+        }, true);
+    </script>
+</body>
+</html>
